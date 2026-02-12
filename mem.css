@@ -1,0 +1,123 @@
+body {
+  font-family: Arial, sans-serif;
+  font-size: 20px;
+  text-align: center;
+  background: #f4f4f4;
+  }
+
+/* ===== BUTTON STYLE ===== */
+button{
+  display: inline-block;       
+  width: 100x;
+  height: 35px;
+  font-size: 20px;
+  background: hsl(0, 0%, 70%);
+  color: hsl(0, 0%, 15%);
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin: 30px auto;    
+}
+
+button:hover {
+  background: hsla(0, 0%, 51%, 0.802);
+  transform: scale(1.05);
+}
+
+
+ 
+  .game-board {
+    display: grid;
+    grid-template-columns: repeat(4, 100px);
+    gap: 15px;
+    justify-content: center;
+    margin: 20px auto;
+  }
+
+  .card {
+    width: 100px;
+    height: 100px;
+    background: #333;
+    color: #bbbbbb;
+    font-size: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border-radius: 10px;
+  }
+
+  .card.flipped,
+  .card.matched {
+    background: #bbbbbb;
+    color: #333;
+    cursor: default;
+  }
+
+body.dark {
+  background: #222;
+  color: #bbbbbb;
+}
+
+body.dark .card {
+  background: #555;
+}
+
+body.dark .card.flipped,
+body.dark .card.matched {
+  background: #bbbbbb;
+  color: black;
+}
+
+.card {
+  width: 100px;
+  height: 100px;
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+.card-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transition: transform 0.5s;
+  transform-style: preserve-3d;
+}
+
+.card.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  backface-visibility: hidden;
+}
+
+.card-front {
+  background: #333;
+}
+
+.card-back {
+  background: white;
+  color: #333;
+  transform: rotateY(180deg);
+}
+
+/* Match animation */
+.card.matched {
+  animation: pop 0.4s ease;
+}
+
+@keyframes pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
